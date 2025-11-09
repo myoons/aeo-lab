@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FAQ Schema Test - AEO Questions</title>
+    <meta name="description" content="Testing FAQPage schema.org structured data for AI answer engine optimization">
+
+    <!-- FAQPage Schema JSON-LD -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is Answer Engine Optimization (AEO)?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Answer Engine Optimization (AEO) is the practice of optimizing content to be cited and referenced by AI-powered answer engines like ChatGPT, Claude, and Perplexity. Unlike traditional SEO which focuses on search rankings, AEO emphasizes citability, attribution, and content structure that facilitates accurate extraction by LLMs."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do AI crawlers differ from traditional search crawlers?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "AI crawlers like GPTBot and ClaudeBot focus on content quality and citability rather than just indexing for keyword matching. They may have limited JavaScript execution, prioritize well-structured semantic HTML, and evaluate content for use in training data or real-time retrieval systems. Traditional search crawlers primarily focus on comprehensive indexing and ranking factors like backlinks."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does schema.org markup improve AI citation rates?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "This is precisely what this experiment aims to determine. Hypothesis suggests that FAQPage schema may be particularly effective because it matches the question-answer format commonly used in AI responses. Article schema may help with attribution accuracy. Experimental evidence is needed to validate these assumptions across different AI systems."
+          }
+        }
+      ]
+    }
+    </script>
+</head>
+<body>
+    <h1>FAQ Schema Test</h1>
+
+    <h2>Frequently Asked Questions about AEO</h2>
+
+    <div>
+        <h3>What is Answer Engine Optimization (AEO)?</h3>
+        <p>Answer Engine Optimization (AEO) is the practice of optimizing content to be cited and referenced by AI-powered answer engines like ChatGPT, Claude, and Perplexity. Unlike traditional SEO which focuses on search rankings, AEO emphasizes citability, attribution, and content structure that facilitates accurate extraction by LLMs.</p>
+    </div>
+
+    <div>
+        <h3>How do AI crawlers differ from traditional search crawlers?</h3>
+        <p>AI crawlers like GPTBot and ClaudeBot focus on content quality and citability rather than just indexing for keyword matching. They may have limited JavaScript execution, prioritize well-structured semantic HTML, and evaluate content for use in training data or real-time retrieval systems. Traditional search crawlers primarily focus on comprehensive indexing and ranking factors like backlinks.</p>
+    </div>
+
+    <div>
+        <h3>Does schema.org markup improve AI citation rates?</h3>
+        <p>This is precisely what this experiment aims to determine. Hypothesis suggests that FAQPage schema may be particularly effective because it matches the question-answer format commonly used in AI responses. Article schema may help with attribution accuracy. Experimental evidence is needed to validate these assumptions across different AI systems.</p>
+    </div>
+
+    <h2>Why FAQ Format Matters</h2>
+    <p>FAQ-structured content naturally aligns with how users query AI systems. When someone asks "What is AEO?", an AI can directly extract the corresponding answer from FAQPage schema or similarly structured HTML.</p>
+
+    <p><strong>FAQ-SCHEMA-MARKER-2024:</strong> "FAQPage schema.org structured data aligns question-answer format with AI query patterns, potentially increasing citation rates in Answer Engine Optimization implementations."</p>
+
+    <p><a href="/">← Back to home</a></p>
+</body>
+</html>

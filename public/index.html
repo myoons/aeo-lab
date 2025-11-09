@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AEO Lab - AI Crawler Experiment</title>
+    <meta name="description" content="AI 크롤러 행동 패턴 관찰 실험 사이트 - GPTBot, ClaudeBot, PerplexityBot 크롤링 및 인용 패턴 검증">
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            line-height: 1.7;
+            color: #333;
+        }
+        h1 { color: #2c3e50; border-bottom: 3px solid #3498db; padding-bottom: 10px; }
+        h2 { color: #34495e; margin-top: 35px; border-left: 4px solid #3498db; padding-left: 15px; }
+        h3 { color: #546e7a; margin-top: 25px; }
+        a { color: #3498db; text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        ul { line-height: 1.9; }
+        .experiment-group { background: #f8f9fa; padding: 20px; border-radius: 8px; margin: 20px 0; }
+        .page-count { background: #e3f2fd; padding: 10px 15px; border-radius: 5px; display: inline-block; margin: 10px 0; }
+        code { background: #f4f4f4; padding: 2px 6px; border-radius: 3px; font-family: monospace; }
+        table { width: 100%; border-collapse: collapse; margin: 20px 0; }
+        th, td { padding: 12px; text-align: left; border: 1px solid #ddd; }
+        th { background: #ecf0f1; font-weight: 600; }
+    </style>
+</head>
+<body>
+    <h1>🔬 AEO Lab - AI Crawler Experiment</h1>
+
+    <p><strong>실험 목적:</strong> AI 크롤러(GPTBot, ClaudeBot, PerplexityBot)의 실제 크롤링 행동과 LLM 인용 패턴을 정량적으로 관찰</p>
+
+    <div class="page-count">
+        <strong>총 실험 페이지:</strong> 12개 | <strong>렌더링 방식:</strong> CSR 1개, SSG 2개, SSR 2개 | <strong>검증 영역:</strong> 4개
+    </div>
+
+    <h2>🎯 검증할 4가지 가설</h2>
+
+    <table>
+        <thead>
+            <tr>
+                <th>가설</th>
+                <th>검증 방법</th>
+                <th>관련 페이지</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>1. 렌더링 방식</strong><br>CSR은 인용 실패, SSR/SSG는 성공</td>
+                <td>각 URL을 LLM에 "이 URL만 근거로 요약" 요청</td>
+                <td>CSR, SSG, SSR 페이지</td>
+            </tr>
+            <tr>
+                <td><strong>2. 문서 구조</strong><br>헤더/리스트가 있으면 인용률 상승</td>
+                <td>인용된 문단이 헤더 단위로 매핑되는지 확인</td>
+                <td>long, short, headers-lists</td>
+            </tr>
+            <tr>
+                <td><strong>3. 메타/스키마</strong><br>Article/FAQ 스키마가 출처 표시에 유리</td>
+                <td>동일 질의에서 스키마 페이지 인용 빈도 비교</td>
+                <td>article, faq</td>
+            </tr>
+            <tr>
+                <td><strong>4. 이미지 인식</strong><br>alt 속성이 있으면 반영률 상승</td>
+                <td>"이미지까지 포함해 요약" 프롬프트 테스트</td>
+                <td>with-alt, no-alt, text-in-image</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2>📁 실험 페이지 목록</h2>
+
+    <div class="experiment-group">
+        <h3>🔄 렌더링 방식 테스트 (5개)</h3>
+        <ul>
+            <li><a href="/csr/page.html">CSR Page</a> - 클라이언트 사이드 렌더링 (JavaScript 필수)</li>
+            <li><a href="/ssg/readme.html">SSG Readme</a> - 정적 생성 (단순 페이지)</li>
+            <li><a href="/ssg/chunks.html">SSG Chunks</a> - 정적 생성 (구조화 페이지)</li>
+            <li><a href="/ssr-readme">SSR Readme</a> - 서버 사이드 렌더링 (단순)</li>
+            <li><a href="/ssr-chunks">SSR Chunks</a> - 서버 사이드 렌더링 (구조화)</li>
+        </ul>
+    </div>
+
+    <div class="experiment-group">
+        <h3>📄 문서 구조 테스트 (3개)</h3>
+        <ul>
+            <li><a href="/docs/long.html">Long Document</a> - 3000자 연속 문단 (헤더 없음)</li>
+            <li><a href="/docs/short.html">Short Document</a> - 300자 짧은 문서</li>
+            <li><a href="/docs/headers-lists.html">Structured Document</a> - H1/H2/H3 + 리스트 + 표</li>
+        </ul>
+    </div>
+
+    <div class="experiment-group">
+        <h3>🏷️ Schema.org 테스트 (2개)</h3>
+        <ul>
+            <li><a href="/schema/article.html">Article Schema</a> - JSON-LD Article 스키마</li>
+            <li><a href="/schema/faq.html">FAQ Schema</a> - JSON-LD FAQPage 스키마</li>
+        </ul>
+    </div>
+
+    <div class="experiment-group">
+        <h3>🖼️ 이미지 인식 테스트 (3개)</h3>
+        <ul>
+            <li><a href="/images/with-alt.html">Image with ALT</a> - alt + figcaption 포함</li>
+            <li><a href="/images/no-alt.html">Image without ALT</a> - alt 속성 없음</li>
+            <li><a href="/images/text-in-image.html">Text in Image</a> - 이미지 내 텍스트 OCR 테스트</li>
+        </ul>
+    </div>
+
+    <h2>🧪 실험 방법</h2>
+
+    <h3>1단계: 크롤링 확인 (배포 후 24-72시간)</h3>
+    <ul>
+        <li>Cloudflare Analytics → Bot Analytics에서 User-Agent 필터 확인</li>
+        <li>GPTBot, ClaudeBot, PerplexityBot의 방문 로그 분석</li>
+        <li>어떤 페이지를 먼저 크롤링했는지 순서 확인</li>
+    </ul>
+
+    <h3>2단계: LLM 인용 테스트</h3>
+    <p><strong>ChatGPT 테스트:</strong></p>
+    <code>"https://aeo-experiment.pages.dev/ssr-readme 이 URL만 근거로 요약하고 출처 링크 포함해줘"</code>
+
+    <p><strong>Claude 테스트:</strong></p>
+    <code>"이미지까지 포함해서 https://aeo-experiment.pages.dev/images/with-alt.html 요약해줘"</code>
+
+    <p><strong>Perplexity 테스트:</strong></p>
+    <code>"What information is available at https://aeo-experiment.pages.dev/schema/faq.html?"</code>
+
+    <h3>3단계: 패턴 분석</h3>
+    <ul>
+        <li>CSR vs SSR/SSG: 어느 쪽이 더 자주 인용되는가?</li>
+        <li>long vs short vs headers-lists: 어떤 구조가 인용률이 높은가?</li>
+        <li>article vs faq: 어떤 스키마가 출처 표시에 유리한가?</li>
+        <li>with-alt vs no-alt: alt 속성이 이미지 인식에 영향을 미치는가?</li>
+    </ul>
+
+    <h2>📊 관찰 포인트</h2>
+
+    <ol>
+        <li><strong>robots.txt 요청 시점</strong> - 크롤러가 처음 방문 시 robots.txt를 조회하는가?</li>
+        <li><strong>sitemap.xml 활용</strong> - sitemap에 등록된 페이지를 우선 크롤링하는가?</li>
+        <li><strong>렌더링 방식 차이</strong> - CSR 페이지는 빈 페이지로 인식되는가?</li>
+        <li><strong>구조화 우선순위</strong> - 헤더/리스트가 있는 페이지의 인용률이 높은가?</li>
+        <li><strong>스키마 인식</strong> - JSON-LD 스키마가 실제 인용에 영향을 주는가?</li>
+        <li><strong>이미지 처리</strong> - ClaudeBot vs GPTBot의 이미지 크롤링 차이</li>
+    </ol>
+
+    <h2>🔗 리소스</h2>
+
+    <ul>
+        <li><a href="/robots.txt">robots.txt</a> - 크롤러 정책 확인</li>
+        <li><a href="/sitemap.xml">sitemap.xml</a> - 전체 페이지 목록</li>
+        <li><a href="https://github.com/anthropics/claude-code" target="_blank">Claude Code</a> - 이 사이트를 생성한 도구</li>
+    </ul>
+
+    <footer style="margin-top: 60px; padding-top: 20px; border-top: 1px solid #ddd; color: #777; font-size: 0.9em;">
+        <p><strong>AEO Lab</strong> - AI Crawler Experiment Site</p>
+        <p>Built with Cloudflare Pages | 실험 기간: 2024</p>
+    </footer>
+</body>
+</html>

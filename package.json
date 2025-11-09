@@ -1,0 +1,26 @@
+{
+  "name": "aeo-experiment-lab",
+  "version": "1.0.0",
+  "description": "AI Crawler Experiment Lab - Testing GPTBot, ClaudeBot, PerplexityBot crawling patterns",
+  "main": "index.js",
+  "scripts": {
+    "dev": "wrangler pages dev public --compatibility-date=2024-01-01",
+    "deploy": "wrangler pages deploy public",
+    "build": "echo 'Static site - no build step required'"
+  },
+  "keywords": [
+    "aeo",
+    "answer-engine-optimization",
+    "ai-crawler",
+    "gptbot",
+    "claudebot",
+    "perplexitybot",
+    "web-crawler",
+    "llm-indexing"
+  ],
+  "author": "AEO Lab Research",
+  "license": "MIT",
+  "devDependencies": {
+    "wrangler": "^3.0.0"
+  }
+}

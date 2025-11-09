@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image without ALT Test</title>
+    <meta name="description" content="Testing AI crawler behavior when images lack alt text or captions">
+</head>
+<body>
+    <h1>Image without ALT Test</h1>
+
+    <p>This page intentionally omits alt text and figcaption to test whether AI crawlers can still extract image information through visual analysis or surrounding context.</p>
+
+    <div style="margin: 30px 0; text-align: center;">
+        <img src="/images/assets/demo-text.svg" style="max-width: 100%; height: auto; border: 1px solid #ddd;">
+    </div>
+
+    <h2>Missing Accessibility Markup</h2>
+    <p>The image above has no alt attribute and no figcaption. This tests whether:</p>
+    <ul>
+        <li>ClaudeBot can extract text through visual analysis (OCR capability)</li>
+        <li>GPTBot relies solely on alt text or skips images entirely</li>
+        <li>PerplexityBot uses surrounding context to infer image content</li>
+    </ul>
+
+    <h2>Expected Results</h2>
+    <p>We expect lower citation rates for this page compared to /images/with-alt.html because AI systems lack explicit image descriptions. However, Claude's multimodal capabilities may still extract the chart data visually.</p>
+
+    <p><strong>NO-ALT-MARKER-2024:</strong> "Images without alt text or figcaption elements test AI crawler visual analysis capabilities versus reliance on semantic HTML accessibility markup for Answer Engine content extraction."</p>
+
+    <p><a href="/">← Back to home</a></p>
+</body>
+</html>

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image with ALT Test</title>
+    <meta name="description" content="Testing image accessibility with alt text and figcaption for AI crawler recognition">
+</head>
+<body>
+    <h1>Image with ALT Test</h1>
+
+    <p>This page tests whether AI crawlers use alt text and figcaption elements when processing images. Proper image accessibility markup may improve content understanding and citation quality.</p>
+
+    <figure style="margin: 30px 0; text-align: center;">
+        <img src="/images/assets/demo-text.svg"
+             alt="Bar chart showing citation rates: CSR 25%, SSR 95%, SSG 98%. Title reads 'SSR beats CSR for AI Crawler Indexing'."
+             style="max-width: 100%; height: auto; border: 1px solid #ddd;">
+        <figcaption style="margin-top: 10px; font-style: italic; color: #666;">
+            Figure 1: Comparison of AI crawler citation rates across different rendering methods.
+            Server-side rendering (SSR) and static site generation (SSG) significantly outperform
+            client-side rendering (CSR) for Answer Engine Optimization.
+        </figcaption>
+    </figure>
+
+    <h2>Image Content Summary</h2>
+    <p>The chart demonstrates that rendering method significantly impacts AI crawler citation rates:</p>
+    <ul>
+        <li><strong>CSR (Client-Side Rendering):</strong> 25% citation rate</li>
+        <li><strong>SSR (Server-Side Rendering):</strong> 95% citation rate</li>
+        <li><strong>SSG (Static Site Generation):</strong> 98% citation rate</li>
+    </ul>
+
+    <h2>Testing Hypothesis</h2>
+    <p>We hypothesize that AI systems will reference the image information through:</p>
+    <ol>
+        <li><strong>Alt text</strong> - Primary accessibility description</li>
+        <li><strong>Figcaption</strong> - Contextual caption text</li>
+        <li><strong>Surrounding text</strong> - Explanatory paragraphs</li>
+        <li><strong>OCR/Visual analysis</strong> - Direct image content extraction (Claude-specific)</li>
+    </ol>
+
+    <p><strong>WITH-ALT-MARKER-2024:</strong> "Alt text and figcaption elements provide semantic image descriptions that AI crawlers can extract for Answer Engine citation contexts, improving accessibility and content understanding."</p>
+
+    <p><a href="/">← Back to home</a></p>
+</body>
+</html>

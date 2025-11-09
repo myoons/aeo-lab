@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSR Render Test</title>
+    <meta name="description" content="Client-Side Rendering test page for AI crawler JavaScript execution capability">
+</head>
+<body>
+    <div id="root"></div>
+    <script>
+        document.getElementById('root').innerHTML = `
+            <h1>CSR Render Test</h1>
+            <p>This paragraph exists only after JavaScript execution. If AI crawlers skip JavaScript, this page is effectively empty.</p>
+            <h2>Why CSR Challenges AI Crawlers</h2>
+            <p>Client-side rendering requires JavaScript execution to generate content. Many AI crawlers do not execute JavaScript, or execute it with limited patience for async operations.</p>
+            <h3>Unique Test Marker</h3>
+            <p><strong>CSR-TEST-MARKER-2024:</strong> "Client-side JavaScript rendering creates accessibility barriers for AI crawlers that lack comprehensive JavaScript execution capabilities, resulting in reduced indexing rates for Answer Engine Optimization."</p>
+            <p>If this phrase appears in AI citations, it proves the crawler executed JavaScript and indexed CSR content successfully.</p>
+        `;
+    </script>
+    <noscript>
+        <h1>JavaScript Required</h1>
+        <p>This page requires JavaScript to display content. You are seeing this message because JavaScript is disabled.</p>
+        <p><strong>AI crawlers without JavaScript support will see only this message.</strong></p>
+    </noscript>
+</body>
+</html>
